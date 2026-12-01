@@ -80,10 +80,15 @@
     }
     .anim-piece {
       position: absolute; display: flex; align-items: center; justify-content: center;
-      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
+      will-change: transform; pointer-events: none;
     }
     .anim-piece svg { width: 86%; height: 86%; display: block; }
+    .drag-ghost {
+      position: fixed; pointer-events: none; z-index: 9999;
+      display: flex; align-items: center; justify-content: center;
+      transform: translate(-50%, -50%) scale(1.18);
+    }
+    .drag-ghost svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.45)); }
     .board {
       display: grid;
       grid-template-columns: repeat(8, minmax(0, 1fr));
@@ -395,13 +400,14 @@
       el.textContent = msg;
     }
 
-    function animateMove(boardId, animId, fromSq, toSq, pieceChar, flip, onDone) {
+    function animateMove(boardId, animId, fromSq, toSq, pieceChar, flip, onDone, dur = 240) {
       const boardEl = document.getElementById(boardId);
       const animEl = document.getElementById(animId);
       if (!boardEl || !animEl || !SVG_PIECES[pieceChar]) { if (onDone) onDone(); return; }
 
       const rect = boardEl.getBoundingClientRect();
       const sqSize = rect.width / 8;
+      if (!sqSize) { if (onDone) onDone(); return; }
       const [fr, ff] = parseSq(fromSq);
       const [tr, tf] = parseSq(toSq);
       const fx = (flip ? (7 - ff) : ff) * sqSize;
@@ -419,16 +425,20 @@
       animEl.innerHTML = '';
       animEl.appendChild(ghost);
 
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          ghost.style.transform = `translate(${tx - fx}px, ${ty - fy}px)`;
-        });
-      });
-
-      setTimeout(() => {
-        animEl.innerHTML = '';
-        if (onDone) onDone();
-      }, 215);
+      const dx = tx - fx;
+      const dy = ty - fy;
+      if (ghost.animate) {
+        const anim = ghost.animate(
+          [{ transform: 'translate3d(0,0,0)' }, { transform: `translate3d(${dx}px,${dy}px,0)` }],
+          { duration: dur, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+        );
+        anim.onfinish = () => {
+          animEl.innerHTML = '';
+          if (onDone) onDone();
+        };
+      } else {
+        setTimeout(() => { animEl.innerHTML = ''; if (onDone) onDone(); }, dur);
+      }
     }
 
     function renderBoard(elId, chObj, selected, targets, lm, hint, onTap, hideSq = null) {
@@ -473,7 +483,10 @@
       renderBoard('mainBoard', chess, selSq, legalTargets, lastMove, hintSq, onMainSquareTap);
     }
 
+    let isAnimating = false;
+
     function tryMove(fromSq, toSq) {
+      if (isAnimating) return;
       const moves = chess.legalMoves(fromSq).filter(m => m.to === toSq);
       if (!moves.length) return;
       const move = moves[0];
@@ -482,9 +495,15 @@
       const isMate = test.isCheckmate();
       const isMatch = (move.uci === curPuzzle.best_uci) || isMate;
 
+      const [fr, ff] = parseSq(fromSq);
+      const movingPiece = chess.grid[fr][ff];
+      const flip = chess.turn === 'b';
+
       selSq = null; legalTargets = []; hintSq = null;
+      isAnimating = true;
 
       if (!isMatch) {
+        // Chess.com-style: slide to wrong square, flash red, slide back!
         playTone(180, 0.16, 'sawtooth');
         if (!puzzlePenalized) {
           puzzlePenalized = true;
@@ -494,13 +513,15 @@
           updateHeader();
         }
         setBanner('statusBanner', 'err', '❌ Bu hamle doğru değil, tekrar dene!');
-        renderBoard('mainBoard', chess, selSq, legalTargets, lastMove, hintSq, onMainSquareTap);
+        renderBoard('mainBoard', chess, null, [], lastMove, hintSq, onMainSquareTap, fromSq);
+        animateMove('mainBoard', 'mainAnim', fromSq, toSq, movingPiece, flip, () => {
+          animateMove('mainBoard', 'mainAnim', toSq, fromSq, movingPiece, flip, () => {
+            isAnimating = false;
+            renderBoard('mainBoard', chess, null, [], lastMove, hintSq, onMainSquareTap);
+          }, 200);
+        }, 180);
         return;
       }
-
-      const [fr, ff] = parseSq(fromSq);
-      const movingPiece = chess.grid[fr][ff];
-      const flip = chess.turn === 'b';
 
       chess.applyMove(move.uci);
       lastMove = [fromSq, toSq];
@@ -521,13 +542,15 @@
             if (m2) curPuzzle.best_uci = m2.uci;
             renderBoard('mainBoard', chess, selSq, legalTargets, lastMove, hintSq, onMainSquareTap, reply.to);
             animateMove('mainBoard', 'mainAnim', reply.from, reply.to, repPiece, flip, () => {
+              isAnimating = false;
               renderBoard('mainBoard', chess, selSq, legalTargets, lastMove, hintSq, onMainSquareTap);
               setBanner('statusBanner', 'info', '👍 Doğru hamle! Rakip yanıtladı, matı tamamla.');
-            });
-          }, 180);
+            }, 250);
+          }, 220);
           return;
         }
 
+        isAnimating = false;
         puzzleSolved = true;
         playTone(523, 0.1); setTimeout(() => playTone(659, 0.14), 90);
         if (!puzzlePenalized) {
@@ -538,7 +561,7 @@
           updateHeader();
         }
         setBanner('statusBanner', 'ok', `✅ Harika! ${curPuzzle.solution_tr} — ${curPuzzle.explanation}`);
-      });
+      }, 240);
     }
 
     function answerMcq(letter, btn) {
@@ -706,6 +729,79 @@
     `).join('');
     updateHeader();
     nextPuzzle();
+    // Pointer Drag & Drop for iOS touch + mouse
+    function enableTouchDrag(boardId, getChess, onDropMove) {
+      const boardEl = document.getElementById(boardId);
+      let dragging = null;
+
+      boardEl.addEventListener('pointerdown', (e) => {
+        if (isAnimating) return;
+        const sqEl = e.target.closest('.sq');
+        if (!sqEl) return;
+        const ch = getChess();
+        if (!ch) return;
+        const rect = boardEl.getBoundingClientRect();
+        const sqSize = rect.width / 8;
+        const df = Math.floor((e.clientX - rect.left) / sqSize);
+        const dr = Math.floor((e.clientY - rect.top) / sqSize);
+        const flip = ch.turn === 'b';
+        const r = flip ? (7 - dr) : dr;
+        const f = flip ? (7 - df) : df;
+        if (r < 0 || r > 7 || f < 0 || f > 7) return;
+        const p = ch.grid[r][f];
+        if (!p || pieceColor(p) !== ch.turn) return;
+
+        const fromSq = sqName(r, f);
+        const ghost = document.createElement('div');
+        ghost.className = 'drag-ghost';
+        ghost.style.width = sqSize + 'px';
+        ghost.style.height = sqSize + 'px';
+        ghost.style.left = e.clientX + 'px';
+        ghost.style.top = e.clientY + 'px';
+        ghost.innerHTML = SVG_PIECES[p];
+        dragging = { fromSq, piece: p, ghost, startX: e.clientX, startY: e.clientY, moved: false };
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        if (!dragging.moved && Math.hypot(e.clientX - dragging.startX, e.clientY - dragging.startY) > 6) {
+          dragging.moved = true;
+          document.body.appendChild(dragging.ghost);
+        }
+        if (dragging.moved) {
+          dragging.ghost.style.left = e.clientX + 'px';
+          dragging.ghost.style.top = e.clientY + 'px';
+        }
+      });
+
+      window.addEventListener('pointerup', (e) => {
+        if (!dragging) return;
+        const d = dragging;
+        dragging = null;
+        if (d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+        if (!d.moved) return; // let normal onclick handle tap
+
+        const ch = getChess();
+        const rect = boardEl.getBoundingClientRect();
+        const sqSize = rect.width / 8;
+        const df = Math.floor((e.clientX - rect.left) / sqSize);
+        const dr = Math.floor((e.clientY - rect.top) / sqSize);
+        if (df < 0 || df > 7 || dr < 0 || dr > 7) return;
+        const flip = ch.turn === 'b';
+        const r = flip ? (7 - dr) : dr;
+        const f = flip ? (7 - df) : df;
+        const toSq = sqName(r, f);
+        if (toSq !== d.fromSq) onDropMove(d.fromSq, toSq);
+      });
+    }
+
+    enableTouchDrag('mainBoard', () => (!puzzleSolved && !curPuzzle?.options) ? chess : null, tryMove);
+    enableTouchDrag('rushBoard', () => rushActive ? rushChess : null, (fSq, tSq) => {
+      rushSel = fSq;
+      rushLegal = rushChess.legalMoves(fSq).map(m => m.to);
+      onRushTap(tSq);
+    });
+
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
   </script>
 </body>
