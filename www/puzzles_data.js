@@ -12,7 +12,13 @@ const CURATED_PUZZLES = [
     "solution_en": "1. exd6",
     "explanation": "Rakip piyon iki kare sürüp yanımıza geldiğinde, hemen bir sonraki hamlede çaprazdan arkasındaki kareye (d6) geçerek alabiliriz.",
     "solution": "1. exd6 (1. exd6)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "e5d6",
+        "san": "exd6"
+      }
+    ]
   },
   {
     "topic": "rules_basics",
@@ -27,7 +33,13 @@ const CURATED_PUZZLES = [
     "solution_en": "1. O-O",
     "explanation": "Şah iki kare sağa (g1) gider, h1 kalesi şahın üzerinden f1'e atlar.",
     "solution": "1. 0-0 (1. O-O)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "e1g1",
+        "san": "O-O"
+      }
+    ]
   },
   {
     "topic": "rules_basics",
@@ -42,7 +54,13 @@ const CURATED_PUZZLES = [
     "solution_en": "1. O-O-O",
     "explanation": "Uzun rokta şah c1 karesine, a1 kalesi ise d1 karesine geçer.",
     "solution": "1. 0-0-0 (1. O-O-O)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "e1c1",
+        "san": "O-O-O"
+      }
+    ]
   },
   {
     "topic": "rules_basics",
@@ -57,7 +75,13 @@ const CURATED_PUZZLES = [
     "solution_en": "1. e8=Q#",
     "explanation": "8. yataya ulaşan piyon vezire terfi ederek şahı köşede mat eder.",
     "solution": "1. e8=V# (1. e8=Q#)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "e7e8q",
+        "san": "e8=Q#"
+      }
+    ]
   },
   {
     "topic": "rules_basics",
@@ -79,7 +103,8 @@ const CURATED_PUZZLES = [
     "solution_en": "Correct: B (Stalemate)",
     "explanation": "Sırası gelen tarafın şahı tehdit altında değilse ve hiçbir yasal hamlesi yoksa oyun Pat ile berabere biter.",
     "solution": "Doğru Şık: B (Pat) (Correct: B (Stalemate))",
-    "turn": "b"
+    "turn": "b",
+    "line": []
   },
   {
     "topic": "rules_basics",
@@ -101,7 +126,8 @@ const CURATED_PUZZLES = [
     "solution_en": "Correct: B",
     "explanation": "'+' işareti şah çekildiğini, '#' matı, '0-0' kısa roku, '0-0-0' ise uzun roku gösterir.",
     "solution": "Doğru Şık: B (Correct: B)",
-    "turn": "w"
+    "turn": "w",
+    "line": []
   },
   {
     "topic": "mate_patterns",
@@ -116,7 +142,13 @@ const CURATED_PUZZLES = [
     "solution_en": "1. Ra8#",
     "explanation": "Siyah şah kendi piyonlarının arkasında sıkışmıştır; kale 8. yataya inerek koridor matı yapar.",
     "solution": "1. Ka8# (1. Ra8#)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "a1a8",
+        "san": "Ra8#"
+      }
+    ]
   },
   {
     "topic": "mate_patterns",
@@ -131,7 +163,13 @@ const CURATED_PUZZLES = [
     "solution_en": "1. Qxf7#",
     "explanation": "c4 fili f7 karesini desteklediği için vezir f7 piyonunu alarak mat eder.",
     "solution": "1. Vxf7# (1. Qxf7#)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "h5f7",
+        "san": "Qxf7#"
+      }
+    ]
   },
   {
     "topic": "mate_patterns",
@@ -146,7 +184,13 @@ const CURATED_PUZZLES = [
     "solution_en": "1. Ra8#",
     "explanation": "İki kale sırayla yatayları keserek rakip şahı kenarda mat eder.",
     "solution": "1. Ka8# (1. Ra8#)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "a1a8",
+        "san": "Ra8#"
+      }
+    ]
   },
   {
     "topic": "mate_patterns",
@@ -161,7 +205,13 @@ const CURATED_PUZZLES = [
     "solution_en": "1. Nf7#",
     "explanation": "Siyah şah kendi taşları arasında sıkışmıştır; at f7'den boğmaca matı yapar.",
     "solution": "1. Af7# (1. Nf7#)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "g5f7",
+        "san": "Nf7#"
+      }
+    ]
   },
   {
     "topic": "mate_patterns",
@@ -176,7 +226,21 @@ const CURATED_PUZZLES = [
     "solution_en": "1. Qe8+ Rxe8 2. Rxe8#",
     "explanation": "Vezir fedası siyah kaleyi e8'e çeker, ardından e1 kalesi mat eder.",
     "solution": "1. Ve8+ Kxe8 2. Kxe8# (1. Qe8+ Rxe8 2. Rxe8#)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "e2e8",
+        "san": "Qe8+"
+      },
+      {
+        "uci": "d8e8",
+        "san": "Rxe8"
+      },
+      {
+        "uci": "e1e8",
+        "san": "Rxe8#"
+      }
+    ]
   },
   {
     "topic": "mate_patterns",
@@ -191,7 +255,21 @@ const CURATED_PUZZLES = [
     "solution_en": "1. Qb8+ Nxb8 2. Rd8#",
     "explanation": "Vezir fedası d7 atını saptırır ve kale d8'den mat eder.",
     "solution": "1. Vb8+ Axb8 2. Kd8# (1. Qb8+ Nxb8 2. Rd8#)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "b3b8",
+        "san": "Qb8+"
+      },
+      {
+        "uci": "d7b8",
+        "san": "Nxb8"
+      },
+      {
+        "uci": "d1d8",
+        "san": "Rd8#"
+      }
+    ]
   },
   {
     "topic": "mate_patterns",
@@ -206,7 +284,29 @@ const CURATED_PUZZLES = [
     "solution_en": "1. Re8+ Rxe8 2. Rxe8+ Rxe8 3. Qxe8#",
     "explanation": "İki kale sırayla e8'de feda edilir, son darbeyi vezir vurur.",
     "solution": "1. Ke8+ Kxe8 2. Kxe8+ Kxe8 3. Vxe8# (1. Re8+ Rxe8 2. Rxe8+ Rxe8 3. Qxe8#)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "e2e8",
+        "san": "Re8+"
+      },
+      {
+        "uci": "d8e8",
+        "san": "Rxe8"
+      },
+      {
+        "uci": "e1e8",
+        "san": "Rxe8+"
+      },
+      {
+        "uci": "a8e8",
+        "san": "Rxe8"
+      },
+      {
+        "uci": "b5e8",
+        "san": "Qxe8#"
+      }
+    ]
   },
   {
     "topic": "tactics_fork_skewer",
@@ -221,7 +321,13 @@ const CURATED_PUZZLES = [
     "solution_en": "1. Nd6+",
     "explanation": "At d6 karesinden hem e8 şahına hem b5 vezirine aynı anda saldırır.",
     "solution": "1. Ad6+ (1. Nd6+)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "e4d6",
+        "san": "Nd6+"
+      }
+    ]
   },
   {
     "topic": "tactics_fork_skewer",
@@ -236,7 +342,13 @@ const CURATED_PUZZLES = [
     "solution_en": "1. d4",
     "explanation": "d4 piyonu hem c5 atına hem e5 filine aynı anda saldırır.",
     "solution": "1. d4 (1. d4)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "d3d4",
+        "san": "d4"
+      }
+    ]
   },
   {
     "topic": "tactics_fork_skewer",
@@ -251,7 +363,13 @@ const CURATED_PUZZLES = [
     "solution_en": "1. Ba2+",
     "explanation": "Fil a2-g8 çaprazından şah çeker; şah kaçınca arkasındaki f7 kalesi düşer.",
     "solution": "1. Fa2+ (1. Ba2+)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "b1a2",
+        "san": "Ba2+"
+      }
+    ]
   },
   {
     "topic": "tactics_fork_skewer",
@@ -266,7 +384,13 @@ const CURATED_PUZZLES = [
     "solution_en": "1. Nd5",
     "explanation": "f6 atı d8 veziri önünde kısmi açmazdadır; Ad5 hamlesi açmazdaki taşa yüklenir.",
     "solution": "1. Ad5 (1. Nd5)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "c3d5",
+        "san": "Nd5"
+      }
+    ]
   },
   {
     "topic": "tactics_fork_skewer",
@@ -281,7 +405,13 @@ const CURATED_PUZZLES = [
     "solution_en": "1. Bf5",
     "explanation": "e7 veziri e8 şahına karşı mutlak açmazdadır; hiçbir yöne kaçamaz.",
     "solution": "1. Ff5 (veya 1. Kxe7+) (1. Bf5)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "b1f5",
+        "san": "Bf5"
+      }
+    ]
   },
   {
     "topic": "tactics_advanced",
@@ -296,7 +426,21 @@ const CURATED_PUZZLES = [
     "solution_en": "1. Rxd8+ Qxd8 2. Qxc7",
     "explanation": "1. Kxd8+ siyah veziri c7'yi korumaktan saptırır.",
     "solution": "1. Kxd8+ Vxd8 2. Vxc7 (1. Rxd8+ Qxd8 2. Qxc7)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "d1d8",
+        "san": "Rxd8+"
+      },
+      {
+        "uci": "c7d8",
+        "san": "Qxd8"
+      },
+      {
+        "uci": "c2c7",
+        "san": "Qxc7"
+      }
+    ]
   },
   {
     "topic": "tactics_advanced",
@@ -311,7 +455,13 @@ const CURATED_PUZZLES = [
     "solution_en": "1. Nf7+",
     "explanation": "At e5'ten ayrılarak e1 kalesinin şah çekmesini sağlar ve korumasız h6 vezirine saldırır.",
     "solution": "1. Af7+ (1. Nf7+)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "e5f7",
+        "san": "Nf7+"
+      }
+    ]
   },
   {
     "topic": "tactics_advanced",
@@ -326,7 +476,13 @@ const CURATED_PUZZLES = [
     "solution_en": "1. Re1+",
     "explanation": "Açık hattan şah çekerek rakibi savunmaya zorlamak ve inisiyatif almak ara hamle tekniğidir.",
     "solution": "1. Ke1+ (1. Re1+)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "f1e1",
+        "san": "Re1+"
+      }
+    ]
   },
   {
     "topic": "tactics_advanced",
@@ -348,7 +504,8 @@ const CURATED_PUZZLES = [
     "solution_en": "Correct: A",
     "explanation": "Kaleyi fil veya ata feda ederek rakip şahın önündeki piyon siperini yıkmaya kalite fedası denir.",
     "solution": "Doğru Şık: A (Correct: A)",
-    "turn": "w"
+    "turn": "w",
+    "line": []
   },
   {
     "topic": "openings_principles",
@@ -370,7 +527,8 @@ const CURATED_PUZZLES = [
     "solution_en": "Correct: B",
     "explanation": "Açılışın 3 altın kuralı: Merkez kontrolü (e4/d4/e5/d5), hafif taşların hızlı gelişimi ve erken rok.",
     "solution": "Doğru Şık: B (Correct: B)",
-    "turn": "b"
+    "turn": "b",
+    "line": []
   },
   {
     "topic": "openings_principles",
@@ -385,7 +543,13 @@ const CURATED_PUZZLES = [
     "solution_en": "4. Ba4",
     "explanation": "Morphy Savunması'na karşı fili a4'e çekmek açmaz baskısını korur.",
     "solution": "4. Fa4 (4. Ba4)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "b5a4",
+        "san": "Ba4"
+      }
+    ]
   },
   {
     "topic": "openings_principles",
@@ -400,7 +564,13 @@ const CURATED_PUZZLES = [
     "solution_en": "3. d4",
     "explanation": "Açık Sicilya'da 3. d4 hamlesiyle merkez açılır.",
     "solution": "3. d4 (3. d4)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "d2d4",
+        "san": "d4"
+      }
+    ]
   },
   {
     "topic": "openings_principles",
@@ -415,7 +585,13 @@ const CURATED_PUZZLES = [
     "solution_en": "3... c5",
     "explanation": "3... c5 hamlesi beyazın d4 piyonuna saldırarak merkezde karşı oyun başlatır.",
     "solution": "3... c5 (3... c5)",
-    "turn": "b"
+    "turn": "b",
+    "line": [
+      {
+        "uci": "c7c5",
+        "san": "c5"
+      }
+    ]
   },
   {
     "topic": "openings_principles",
@@ -437,7 +613,8 @@ const CURATED_PUZZLES = [
     "solution_en": "Correct: B",
     "explanation": "1.d4 Af6 ile başlayan sistemler Hint Savunmaları, 1.c4 ise İngiliz Açılışı olarak adlandırılır.",
     "solution": "Doğru Şık: B (Correct: B)",
-    "turn": "w"
+    "turn": "w",
+    "line": []
   },
   {
     "topic": "openings_traps",
@@ -452,7 +629,13 @@ const CURATED_PUZZLES = [
     "solution_en": "6. Nxe5! Bxd1 7. Bxf7+ Ke7 8. Nd5#",
     "explanation": "Vezir fedası sonrası 3 hamlede güzel bir açılış matı gerçekleşir.",
     "solution": "6. Axe5! Fxd1 7. Fxf7+ Şe7 8. Ad5# (6. Nxe5! Bxd1 7. Bxf7+ Ke7 8. Nd5#)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "f3e5",
+        "san": "Nxe5"
+      }
+    ]
   },
   {
     "topic": "openings_traps",
@@ -467,7 +650,13 @@ const CURATED_PUZZLES = [
     "solution_en": "3. Nxe5! fxe5 4. Qh5+",
     "explanation": "f6 piyonu sürüldüğü için 3. Axe5! feda hamlesi yıkıcı bir şah saldırısı başlatır.",
     "solution": "3. Axe5! fxe5 4. Vh5+ (3. Nxe5! fxe5 4. Qh5+)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "f3e5",
+        "san": "Nxe5"
+      }
+    ]
   },
   {
     "topic": "openings_traps",
@@ -482,7 +671,13 @@ const CURATED_PUZZLES = [
     "solution_en": "6... Nxd5! 7. Bxd8 Bb4+",
     "explanation": "6... Axd5! sonrası 7... Fb4+ şahıyla siyah veziri geri alır ve bir taş önde kalır.",
     "solution": "6... Axd5! 7. Fxd8 Fb4+ (6... Nxd5! 7. Bxd8 Bb4+)",
-    "turn": "b"
+    "turn": "b",
+    "line": [
+      {
+        "uci": "f6d5",
+        "san": "Nxd5"
+      }
+    ]
   },
   {
     "topic": "openings_traps",
@@ -497,7 +692,13 @@ const CURATED_PUZZLES = [
     "solution_en": "8... c5! 9. Qd5 Be6",
     "explanation": "c5-c4 sürüşü beyaz fili tuzağa düşürür.",
     "solution": "8... c5! 9. Vd5 Fe6 10. Vc6+ Fd7 11. Vd5 c4 (8... c5! 9. Qd5 Be6)",
-    "turn": "b"
+    "turn": "b",
+    "line": [
+      {
+        "uci": "c7c5",
+        "san": "c5"
+      }
+    ]
   },
   {
     "topic": "middlegame_pawns",
@@ -519,7 +720,8 @@ const CURATED_PUZZLES = [
     "solution_en": "Correct: A",
     "explanation": "İzole piyonun önündeki kare (d4) rakip piyonlarca kovulamayacağı için mükemmel bir karakoldur.",
     "solution": "Doğru Şık: A (Correct: A)",
-    "turn": "w"
+    "turn": "w",
+    "line": []
   },
   {
     "topic": "middlegame_pawns",
@@ -541,7 +743,8 @@ const CURATED_PUZZLES = [
     "solution_en": "Correct: A",
     "explanation": "Azınlık hücumu c6'da zayıf piyon veya açık c hattı yaratır.",
     "solution": "Doğru Şık: A (Correct: A)",
-    "turn": "w"
+    "turn": "w",
+    "line": []
   },
   {
     "topic": "middlegame_pawns",
@@ -563,7 +766,8 @@ const CURATED_PUZZLES = [
     "solution_en": "Correct: B",
     "explanation": "Nimzowitsch kuralı: Piyon zincirine daima tabanından saldırılır.",
     "solution": "Doğru Şık: B (Correct: B)",
-    "turn": "w"
+    "turn": "w",
+    "line": []
   },
   {
     "topic": "middlegame_strategy",
@@ -585,7 +789,8 @@ const CURATED_PUZZLES = [
     "solution_en": "Correct: B",
     "explanation": "7. yataydaki kale rakip piyonları toplar ve şahı arka yataya hapseder.",
     "solution": "Doğru Şık: B (Correct: B)",
-    "turn": "w"
+    "turn": "w",
+    "line": []
   },
   {
     "topic": "middlegame_strategy",
@@ -607,7 +812,8 @@ const CURATED_PUZZLES = [
     "solution_en": "Correct: B",
     "explanation": "Kilitli yapılarda atlar kötü file göre üstündür; açık pozisyonlarda ise fil çifti üstündür.",
     "solution": "Doğru Şık: B (Correct: B)",
-    "turn": "w"
+    "turn": "w",
+    "line": []
   },
   {
     "topic": "middlegame_strategy",
@@ -629,7 +835,8 @@ const CURATED_PUZZLES = [
     "solution_en": "Correct: B",
     "explanation": "İnisiyatif, oyunun yönünü belirleyen ve rakibi sürekli tepki vermeye zorlayan aktif durumdur.",
     "solution": "Doğru Şık: B (Correct: B)",
-    "turn": "w"
+    "turn": "w",
+    "line": []
   },
   {
     "topic": "endgame_kp",
@@ -644,7 +851,13 @@ const CURATED_PUZZLES = [
     "solution_en": "1. a6!",
     "explanation": "Siyah şah 1. a6 sonrası terfi karesine yetişemediği için piyon vezir çıkar.",
     "solution": "1. a6! (1. a6!)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "a5a6",
+        "san": "a6"
+      }
+    ]
   },
   {
     "topic": "endgame_kp",
@@ -659,7 +872,13 @@ const CURATED_PUZZLES = [
     "solution_en": "1. Kd6",
     "explanation": "Şah piyonun önündeki kilit kareleri kontrol ederek siyah şahı geri iter.",
     "solution": "1. Şd6 (veya 1. Şf6) (1. Kd6)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "e6d6",
+        "san": "Kd6"
+      }
+    ]
   },
   {
     "topic": "endgame_kp",
@@ -674,7 +893,13 @@ const CURATED_PUZZLES = [
     "solution_en": "1. b6! axb6",
     "explanation": "Uzak geçer piyon fedası siyah şahı uzaklaştırır, beyaz şah diğer kanatta kazanır.",
     "solution": "1. b6! axb6 (1. b6! axb6)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "b5b6",
+        "san": "b6"
+      }
+    ]
   },
   {
     "topic": "endgame_pieces",
@@ -689,7 +914,13 @@ const CURATED_PUZZLES = [
     "solution_en": "1. Rf4!",
     "explanation": "Kale 4. yataya çıkarak siyah kalenin şahlarını kesecek köprüyü kurar.",
     "solution": "1. Kf4! (1. Rf4!)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "f1f4",
+        "san": "Rf4"
+      }
+    ]
   },
   {
     "topic": "endgame_pieces",
@@ -704,7 +935,13 @@ const CURATED_PUZZLES = [
     "solution_en": "1... Ra6",
     "explanation": "Philidor tekniğinde savunan kale 3./6. yatayda bekleyerek rakip şahın ilerlemesini engeller.",
     "solution": "1... Ka6 (1... Ra6)",
-    "turn": "b"
+    "turn": "b",
+    "line": [
+      {
+        "uci": "a2a6",
+        "san": "Ra6"
+      }
+    ]
   },
   {
     "topic": "endgame_pieces",
@@ -726,7 +963,8 @@ const CURATED_PUZZLES = [
     "solution_en": "Correct: A",
     "explanation": "Farklı renkli filler birbirinin karelerini kontrol edemediği için savunan taraf kolayca blokaj kurup berabere kalabilir.",
     "solution": "Doğru Şık: A (Correct: A)",
-    "turn": "w"
+    "turn": "w",
+    "line": []
   },
   {
     "topic": "endgame_pieces",
@@ -741,7 +979,13 @@ const CURATED_PUZZLES = [
     "solution_en": "1. Ra8#",
     "explanation": "Şahlar opozisyonda karşı karşıyayken kale 8. yataydan tek hamlede mat eder.",
     "solution": "1. Ka8# (1. Ra8#)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "a1a8",
+        "san": "Ra8#"
+      }
+    ]
   },
   {
     "topic": "rules_basics",
@@ -763,7 +1007,8 @@ const CURATED_PUZZLES = [
     "solution_en": "Correct: B",
     "explanation": "Üç kez aynı konum tekrarı ve 50 hamle kuralı satrançta temel beraberlik kurallarıdır.",
     "solution": "Doğru Şık: B (Correct: B)",
-    "turn": "w"
+    "turn": "w",
+    "line": []
   },
   {
     "topic": "tactics_advanced",
@@ -778,7 +1023,21 @@ const CURATED_PUZZLES = [
     "solution_en": "1. Qxd8+ Qxd8 2. Rxd8#",
     "explanation": "Siyah vezir tek başına arka yatayı savunmaya aşırı yüklenmiştir; d8'de değişimle mat gelir.",
     "solution": "1. Vxd8+ Vxd8 2. Kxd8# (1. Qxd8+ Qxd8 2. Rxd8#)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "d2d8",
+        "san": "Qxd8+"
+      },
+      {
+        "uci": "c7d8",
+        "san": "Qxd8"
+      },
+      {
+        "uci": "d1d8",
+        "san": "Rxd8#"
+      }
+    ]
   },
   {
     "topic": "tactics_advanced",
@@ -793,7 +1052,13 @@ const CURATED_PUZZLES = [
     "solution_en": "1. Qxd8#",
     "explanation": "Vezir doğrudan d8 kalesini alarak arka yataydan mat eder.",
     "solution": "1. Vxd8# (1. Qxd8#)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "d3d8",
+        "san": "Qxd8#"
+      }
+    ]
   },
   {
     "topic": "tactics_fork_skewer",
@@ -808,7 +1073,13 @@ const CURATED_PUZZLES = [
     "solution_en": "1. g3",
     "explanation": "h4'teki at f3 ve g2 piyonları yüzünden tüm kaçış karelerini kaybetmiştir.",
     "solution": "1. g3 (veya 1. Şf2 — h4 atının kaçacak karesi yok) (1. g3)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "g2g3",
+        "san": "g3"
+      }
+    ]
   },
   {
     "topic": "mate_patterns",
@@ -823,7 +1094,21 @@ const CURATED_PUZZLES = [
     "solution_en": "1. Bxh7+ Kxh7 2. Ng5+",
     "explanation": "Klasik Yunan Hediyesi fedası (Fxh7+) siyah şahı açığa çıkararak yıkıcı bir saldırı başlatır.",
     "solution": "1. Fxh7+ Şxh7 2. Ag5+ (1. Bxh7+ Kxh7 2. Ng5+)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "d3h7",
+        "san": "Bxh7+"
+      },
+      {
+        "uci": "g8h7",
+        "san": "Kxh7"
+      },
+      {
+        "uci": "f3g5",
+        "san": "Ng5+"
+      }
+    ]
   },
   {
     "topic": "openings_traps",
@@ -838,7 +1123,13 @@ const CURATED_PUZZLES = [
     "solution_en": "6. Nxf7! Kxf7 7. Qf3+",
     "explanation": "6. Axf7! fedası siyah şahı merkeze çekerek vezirle çifte saldırı imkanı verir.",
     "solution": "6. Axf7! Şxf7 7. Vf3+ (6. Nxf7! Kxf7 7. Qf3+)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "g5f7",
+        "san": "Nxf7"
+      }
+    ]
   },
   {
     "topic": "middlegame_pawns",
@@ -860,7 +1151,8 @@ const CURATED_PUZZLES = [
     "solution_en": "Correct: A",
     "explanation": "Nimzowitsch: 'Geçer piyon itilmek ister!' Kaleler geçer piyonun arkasında yer almalıdır.",
     "solution": "Doğru Şık: A (Correct: A)",
-    "turn": "w"
+    "turn": "w",
+    "line": []
   },
   {
     "topic": "middlegame_strategy",
@@ -882,7 +1174,8 @@ const CURATED_PUZZLES = [
     "solution_en": "Correct: A",
     "explanation": "Ters kanat roklarında hız (tempo) kritiktir; piyon fırtınasıyla hatları ilk açan taraf saldırıyı kazanır.",
     "solution": "Doğru Şık: A (Correct: A)",
-    "turn": "w"
+    "turn": "w",
+    "line": []
   },
   {
     "topic": "endgame_kp",
@@ -897,6 +1190,12 @@ const CURATED_PUZZLES = [
     "solution_en": "1. Kd4",
     "explanation": "Zugzwang durumunda siyahın yapacağı her hamle konumunu kötüleştirir.",
     "solution": "1. Şd4 (veya 1. Şf4 — siyah şah geri çekilmek zorunda kalır) (1. Kd4)",
-    "turn": "w"
+    "turn": "w",
+    "line": [
+      {
+        "uci": "e4d4",
+        "san": "Kd4"
+      }
+    ]
   }
 ];

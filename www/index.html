@@ -330,6 +330,8 @@
     // Main puzzle state
     let curPuzzle = null;
     let chess = null;
+    let boardFlip = false;
+    let stepIdx = 0;
     let selSq = null;
     let legalTargets = [];
     let lastMove = [];
@@ -369,10 +371,13 @@
     function loadPuzzle(p) {
       curPuzzle = p;
       chess = new MiniChess(p.fen);
+      boardFlip = chess.turn === 'b';
+      stepIdx = 0;
+      isAnimating = false;
       selSq = null; legalTargets = []; lastMove = []; hintSq = null;
       puzzleSolved = false; puzzlePenalized = false;
 
-      const isB = chess.turn === 'b';
+      const isB = boardFlip;
       document.getElementById('turnBadge').innerHTML = isB
         ? '<span class="dot-b"></span> Siyah Oynar'
         : '<span class="dot-w"></span> Beyaz Oynar';
@@ -391,7 +396,7 @@
         mcq.classList.add('hidden');
         mcq.innerHTML = '';
       }
-      renderBoard('mainBoard', chess, selSq, legalTargets, lastMove, hintSq, onMainSquareTap);
+      renderBoard('mainBoard', chess, selSq, legalTargets, lastMove, hintSq, onMainSquareTap, null, boardFlip);
     }
 
     function setBanner(id, cls, msg) {
@@ -441,9 +446,9 @@
       }
     }
 
-    function renderBoard(elId, chObj, selected, targets, lm, hint, onTap, hideSq = null) {
+    function renderBoard(elId, chObj, selected, targets, lm, hint, onTap, hideSq = null, fixedFlip = null) {
       const el = document.getElementById(elId);
-      const flip = chObj.turn === 'b';
+      const flip = fixedFlip !== null ? fixedFlip : (chObj.turn === 'b');
       let html = '';
       for (let dr = 0; dr < 8; dr++) {
         for (let df = 0; df < 8; df++) {
@@ -480,30 +485,31 @@
       } else {
         selSq = null; legalTargets = [];
       }
-      renderBoard('mainBoard', chess, selSq, legalTargets, lastMove, hintSq, onMainSquareTap);
+      renderBoard('mainBoard', chess, selSq, legalTargets, lastMove, hintSq, onMainSquareTap, null, boardFlip);
     }
 
     let isAnimating = false;
 
     function tryMove(fromSq, toSq) {
-      if (isAnimating) return;
+      if (isAnimating || puzzleSolved) return;
       const moves = chess.legalMoves(fromSq).filter(m => m.to === toSq);
       if (!moves.length) return;
       const move = moves[0];
       const test = chess.clone();
       test.applyMove(move.uci);
       const isMate = test.isCheckmate();
-      const isMatch = (move.uci === curPuzzle.best_uci) || isMate;
+      const line = curPuzzle.line || [];
+      const expectedUci = (line[stepIdx] && line[stepIdx].uci) ? line[stepIdx].uci : curPuzzle.best_uci;
+      const isMatch = (move.uci === expectedUci) || isMate;
 
       const [fr, ff] = parseSq(fromSq);
       const movingPiece = chess.grid[fr][ff];
-      const flip = chess.turn === 'b';
+      const flip = boardFlip;
 
       selSq = null; legalTargets = []; hintSq = null;
       isAnimating = true;
 
       if (!isMatch) {
-        // Chess.com-style: slide to wrong square, flash red, slide back!
         playTone(180, 0.16, 'sawtooth');
         if (!puzzlePenalized) {
           puzzlePenalized = true;
@@ -513,11 +519,11 @@
           updateHeader();
         }
         setBanner('statusBanner', 'err', '❌ Bu hamle doğru değil, tekrar dene!');
-        renderBoard('mainBoard', chess, null, [], lastMove, hintSq, onMainSquareTap, fromSq);
+        renderBoard('mainBoard', chess, null, [], lastMove, hintSq, onMainSquareTap, fromSq, boardFlip);
         animateMove('mainBoard', 'mainAnim', fromSq, toSq, movingPiece, flip, () => {
           animateMove('mainBoard', 'mainAnim', toSq, fromSq, movingPiece, flip, () => {
             isAnimating = false;
-            renderBoard('mainBoard', chess, null, [], lastMove, hintSq, onMainSquareTap);
+            renderBoard('mainBoard', chess, null, [], lastMove, hintSq, onMainSquareTap, null, boardFlip);
           }, 200);
         }, 180);
         return;
@@ -525,43 +531,52 @@
 
       chess.applyMove(move.uci);
       lastMove = [fromSq, toSq];
-      renderBoard('mainBoard', chess, selSq, legalTargets, lastMove, hintSq, onMainSquareTap, toSq);
+      stepIdx++;
+      renderBoard('mainBoard', chess, selSq, legalTargets, lastMove, hintSq, onMainSquareTap, toSq, boardFlip);
 
       animateMove('mainBoard', 'mainAnim', fromSq, toSq, movingPiece, flip, () => {
-        renderBoard('mainBoard', chess, selSq, legalTargets, lastMove, hintSq, onMainSquareTap);
+        renderBoard('mainBoard', chess, selSq, legalTargets, lastMove, hintSq, onMainSquareTap, null, boardFlip);
 
-        if (!isMate && chess.legalMoves().length > 0 && curPuzzle.title.includes('2 Hamle')) {
+        if (!isMate && stepIdx < line.length && chess.legalMoves().length > 0) {
           playTone(340, 0.09);
-          const reply = chess.legalMoves()[0];
-          const [rfr, rff] = parseSq(reply.from);
+          const repUci = line[stepIdx].uci;
+          const rFrom = repUci.slice(0, 2), rTo = repUci.slice(2, 4);
+          const [rfr, rff] = parseSq(rFrom);
           const repPiece = chess.grid[rfr][rff];
           setTimeout(() => {
-            chess.applyMove(reply.uci);
-            lastMove = [reply.from, reply.to];
-            const m2 = chess.findMateIn1();
-            if (m2) curPuzzle.best_uci = m2.uci;
-            renderBoard('mainBoard', chess, selSq, legalTargets, lastMove, hintSq, onMainSquareTap, reply.to);
-            animateMove('mainBoard', 'mainAnim', reply.from, reply.to, repPiece, flip, () => {
+            chess.applyMove(repUci);
+            lastMove = [rFrom, rTo];
+            stepIdx++;
+            renderBoard('mainBoard', chess, selSq, legalTargets, lastMove, hintSq, onMainSquareTap, rTo, boardFlip);
+            animateMove('mainBoard', 'mainAnim', rFrom, rTo, repPiece, flip, () => {
               isAnimating = false;
-              renderBoard('mainBoard', chess, selSq, legalTargets, lastMove, hintSq, onMainSquareTap);
-              setBanner('statusBanner', 'info', '👍 Doğru hamle! Rakip yanıtladı, matı tamamla.');
+              renderBoard('mainBoard', chess, selSq, legalTargets, lastMove, hintSq, onMainSquareTap, null, boardFlip);
+              if (stepIdx < line.length) {
+                setBanner('statusBanner', 'info', '👍 Doğru! Rakip yanıtladı, sonraki hamleyi bul.');
+              } else {
+                finishPuzzleSuccess();
+              }
             }, 250);
-          }, 220);
+          }, 240);
           return;
         }
 
         isAnimating = false;
-        puzzleSolved = true;
-        playTone(523, 0.1); setTimeout(() => playTone(659, 0.14), 90);
-        if (!puzzlePenalized) {
-          streak++; solvedTotal++; elo = Math.min(2400, elo + 15);
-          localStorage.setItem('ios_elo', elo);
-          localStorage.setItem('ios_solved', solvedTotal);
-          removeMistake(curPuzzle.fen);
-          updateHeader();
-        }
-        setBanner('statusBanner', 'ok', `✅ Harika! ${curPuzzle.solution_tr} — ${curPuzzle.explanation}`);
+        finishPuzzleSuccess();
       }, 240);
+    }
+
+    function finishPuzzleSuccess() {
+      puzzleSolved = true;
+      playTone(523, 0.1); setTimeout(() => playTone(659, 0.14), 90);
+      if (!puzzlePenalized) {
+        streak++; solvedTotal++; elo = Math.min(2400, elo + 15);
+        localStorage.setItem('ios_elo', elo);
+        localStorage.setItem('ios_solved', solvedTotal);
+        removeMistake(curPuzzle.fen);
+        updateHeader();
+      }
+      setBanner('statusBanner', 'ok', `✅ Harika! ${curPuzzle.solution_tr} — ${curPuzzle.explanation}`);
     }
 
     function answerMcq(letter, btn) {
@@ -591,17 +606,55 @@
     }
 
     function showHint() {
-      if (curPuzzle.best_uci) {
-        hintSq = curPuzzle.best_uci.slice(0, 2);
-        renderBoard('mainBoard', chess, selSq, legalTargets, lastMove, hintSq, onMainSquareTap);
+      const line = curPuzzle.line || [];
+      const uci = (line[stepIdx] && line[stepIdx].uci) ? line[stepIdx].uci : curPuzzle.best_uci;
+      if (uci) {
+        hintSq = uci.slice(0, 2);
+        renderBoard('mainBoard', chess, selSq, legalTargets, lastMove, hintSq, onMainSquareTap, null, boardFlip);
       } else if (curPuzzle.correct_option) {
         setBanner('statusBanner', 'info', `💡 İpucu: ${curPuzzle.explanation.slice(0, 55)}...`);
       }
     }
 
     function revealSolution() {
+      if (isAnimating) return;
       puzzleSolved = true;
-      setBanner('statusBanner', 'info', `👁️ Çözüm: ${curPuzzle.solution_tr} — ${curPuzzle.explanation}`);
+      const line = curPuzzle.line || [];
+      if (!line.length) {
+        setBanner('statusBanner', 'info', `👁️ Çözüm: ${curPuzzle.solution_tr} — ${curPuzzle.explanation}`);
+        return;
+      }
+
+      // Reset to starting position and play all moves step-by-step with animation!
+      chess = new MiniChess(curPuzzle.fen);
+      lastMove = []; selSq = null; legalTargets = []; hintSq = null;
+      isAnimating = true;
+      renderBoard('mainBoard', chess, null, [], [], null, onMainSquareTap, null, boardFlip);
+
+      let i = 0;
+      function playNextStep() {
+        if (i >= line.length) {
+          isAnimating = false;
+          setBanner('statusBanner', 'ok', `👁️ Çözüm: ${curPuzzle.solution_tr} — ${curPuzzle.explanation}`);
+          return;
+        }
+        const step = line[i];
+        const fSq = step.uci.slice(0, 2), tSq = step.uci.slice(2, 4);
+        const [fr, ff] = parseSq(fSq);
+        const pc = chess.grid[fr][ff];
+        if (!pc) { i++; playNextStep(); return; }
+        chess.applyMove(step.uci);
+        lastMove = [fSq, tSq];
+        playTone(i % 2 === 0 ? 440 : 330, 0.08);
+        setBanner('statusBanner', 'info', `👁️ Adım ${i + 1}/${line.length}: ${step.san}`);
+        renderBoard('mainBoard', chess, null, [], lastMove, null, onMainSquareTap, tSq, boardFlip);
+        animateMove('mainBoard', 'mainAnim', fSq, tSq, pc, boardFlip, () => {
+          renderBoard('mainBoard', chess, null, [], lastMove, null, onMainSquareTap, null, boardFlip);
+          i++;
+          setTimeout(playNextStep, 520);
+        }, 280);
+      }
+      setTimeout(playNextStep, 200);
     }
 
     function nextPuzzle() {
@@ -730,7 +783,7 @@
     updateHeader();
     nextPuzzle();
     // Pointer Drag & Drop for iOS touch + mouse
-    function enableTouchDrag(boardId, getChess, onDropMove) {
+    function enableTouchDrag(boardId, getChess, onDropMove, getFlip = null) {
       const boardEl = document.getElementById(boardId);
       let dragging = null;
 
@@ -744,7 +797,7 @@
         const sqSize = rect.width / 8;
         const df = Math.floor((e.clientX - rect.left) / sqSize);
         const dr = Math.floor((e.clientY - rect.top) / sqSize);
-        const flip = ch.turn === 'b';
+        const flip = getFlip ? getFlip() : (ch.turn === 'b');
         const r = flip ? (7 - dr) : dr;
         const f = flip ? (7 - df) : df;
         if (r < 0 || r > 7 || f < 0 || f > 7) return;
@@ -787,7 +840,7 @@
         const df = Math.floor((e.clientX - rect.left) / sqSize);
         const dr = Math.floor((e.clientY - rect.top) / sqSize);
         if (df < 0 || df > 7 || dr < 0 || dr > 7) return;
-        const flip = ch.turn === 'b';
+        const flip = getFlip ? getFlip() : (ch.turn === 'b');
         const r = flip ? (7 - dr) : dr;
         const f = flip ? (7 - df) : df;
         const toSq = sqName(r, f);
@@ -795,7 +848,7 @@
       });
     }
 
-    enableTouchDrag('mainBoard', () => (!puzzleSolved && !curPuzzle?.options) ? chess : null, tryMove);
+    enableTouchDrag('mainBoard', () => (!puzzleSolved && !curPuzzle?.options) ? chess : null, tryMove, () => boardFlip);
     enableTouchDrag('rushBoard', () => rushActive ? rushChess : null, (fSq, tSq) => {
       rushSel = fSq;
       rushLegal = rushChess.legalMoves(fSq).map(m => m.to);
