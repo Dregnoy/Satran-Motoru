@@ -378,11 +378,11 @@ const CURATED_PUZZLES = [
     "elo": 1250,
     "title": "Kısmi Açmazdan Yararlanma",
     "prompt": "Beyaz oynar, açmazdaki ata baskıyı artırarak taş kazanır.",
-    "fen": "3q2k1/5ppp/5n2/6B1/8/2N5/5PPP/6K1 w - - 0 1",
+    "fen": "3q2k1/5ppp/5n2/6B1/8/2N5/5PPP/3Q2K1 w - - 0 1",
     "best_uci": "c3d5",
     "solution_tr": "1. Ad5",
     "solution_en": "1. Nd5",
-    "explanation": "f6 atı d8 veziri önünde kısmi açmazdadır; Ad5 hamlesi açmazdaki taşa yüklenir.",
+    "explanation": "f6 atı d8 veziri önünde açmazdadır; d1 veziriyle korunan Ad5 hamlesi açmazdaki taşa yüklenir.",
     "solution": "1. Ad5 (1. Nd5)",
     "turn": "w",
     "line": [
@@ -398,47 +398,18 @@ const CURATED_PUZZLES = [
     "difficulty": "Orta",
     "elo": 1300,
     "title": "Tam (Mutlak) Açmaz",
-    "prompt": "Beyaz oynar, mutlak açmazdaki veziri hedefler.",
-    "fen": "4k3/4q3/8/8/8/8/4R3/1B4K1 w - - 0 1",
-    "best_uci": "b1f5",
-    "solution_tr": "1. Ff5 (veya 1. Kxe7+)",
-    "solution_en": "1. Bf5",
-    "explanation": "e7 veziri e8 şahına karşı mutlak açmazdadır; hiçbir yöne kaçamaz.",
-    "solution": "1. Ff5 (veya 1. Kxe7+) (1. Bf5)",
+    "prompt": "Beyaz oynar, mutlak açmazdaki ata piyonla saldırarak taş kazanır.",
+    "fen": "4k3/4n3/8/3P4/8/8/8/4R1K1 w - - 0 1",
+    "best_uci": "d5d6",
+    "solution_tr": "1. d6",
+    "solution_en": "1. d6",
+    "explanation": "e7 atı e8 şahına karşı mutlak açmazdadır; d6 piyon sürüşüyle at düşer.",
+    "solution": "1. d6 (1. d6)",
     "turn": "w",
     "line": [
       {
-        "uci": "b1f5",
-        "san": "Bf5"
-      }
-    ]
-  },
-  {
-    "topic": "tactics_advanced",
-    "topic_label": "2. Saptırma, Ara Hamle ve Feda",
-    "difficulty": "Zor",
-    "elo": 1500,
-    "title": "Saptırma (Deflection)",
-    "prompt": "Beyaz oynar, savunma taşını saptırarak vezir kazanır.",
-    "fen": "3r2k1/2q2ppp/8/8/8/8/2Q2PPP/3R2K1 w - - 0 1",
-    "best_uci": "d1d8",
-    "solution_tr": "1. Kxd8+ Vxd8 2. Vxc7",
-    "solution_en": "1. Rxd8+ Qxd8 2. Qxc7",
-    "explanation": "1. Kxd8+ siyah veziri c7'yi korumaktan saptırır.",
-    "solution": "1. Kxd8+ Vxd8 2. Vxc7 (1. Rxd8+ Qxd8 2. Qxc7)",
-    "turn": "w",
-    "line": [
-      {
-        "uci": "d1d8",
-        "san": "Rxd8+"
-      },
-      {
-        "uci": "c7d8",
-        "san": "Qxd8"
-      },
-      {
-        "uci": "c2c7",
-        "san": "Qxc7"
+        "uci": "d5d6",
+        "san": "d6"
       }
     ]
   },
@@ -448,18 +419,18 @@ const CURATED_PUZZLES = [
     "difficulty": "Orta",
     "elo": 1350,
     "title": "Savunmasız Taş ve Açarak Şah",
-    "prompt": "Beyaz oynar, açarak şah ile savunmasız veziri alır.",
+    "prompt": "Beyaz oynar, açarak şah ile vezir kazanır.",
     "fen": "4k3/8/7q/4N3/8/8/5PPP/4R1K1 w - - 0 1",
-    "best_uci": "e5f7",
-    "solution_tr": "1. Af7+",
-    "solution_en": "1. Nf7+",
-    "explanation": "At e5'ten ayrılarak e1 kalesinin şah çekmesini sağlar ve korumasız h6 vezirine saldırır.",
-    "solution": "1. Af7+ (1. Nf7+)",
+    "best_uci": "e5g4",
+    "solution_tr": "1. Ag4+",
+    "solution_en": "1. Ng4+",
+    "explanation": "At g4'e giderek e1 kalesiyle açarak şah çeker ve korumasız h6 vezirini alır.",
+    "solution": "1. Ag4+ (1. Ng4+)",
     "turn": "w",
     "line": [
       {
-        "uci": "e5f7",
-        "san": "Nf7+"
+        "uci": "e5g4",
+        "san": "Ng4+"
       }
     ]
   },
@@ -908,17 +879,17 @@ const CURATED_PUZZLES = [
     "elo": 1650,
     "title": "Lucena Pozisyonu (Köprü Kurma)",
     "prompt": "Beyaz oynar, e7 piyonunu terfi ettirmek için hangi kale hamlesini yapar?",
-    "fen": "1K6/4P3/8/8/8/8/2rk4/5R2 w - - 0 1",
-    "best_uci": "f1f4",
-    "solution_tr": "1. Kf4!",
-    "solution_en": "1. Rf4!",
+    "fen": "4K3/4P1k1/8/8/8/8/r7/3R4 w - - 0 1",
+    "best_uci": "d1d4",
+    "solution_tr": "1. Kd4!",
+    "solution_en": "1. Rd4!",
     "explanation": "Kale 4. yataya çıkarak siyah kalenin şahlarını kesecek köprüyü kurar.",
-    "solution": "1. Kf4! (1. Rf4!)",
+    "solution": "1. Kd4! (1. Rd4!)",
     "turn": "w",
     "line": [
       {
-        "uci": "f1f4",
-        "san": "Rf4"
+        "uci": "d1d4",
+        "san": "Rd4"
       }
     ]
   },
@@ -929,7 +900,7 @@ const CURATED_PUZZLES = [
     "elo": 1450,
     "title": "Philidor Savunması (Kale Finali)",
     "prompt": "Siyah oynar, kale finalinde berabere kalmak için kalesini 6. (3.) yataya getirir.",
-    "fen": "8/8/4k3/4P3/8/4K3/r7/5R2 b - - 0 1",
+    "fen": "8/4k3/8/4K3/4P3/8/r7/5R2 b - - 0 1",
     "best_uci": "a2a6",
     "solution_tr": "1... Ka6",
     "solution_en": "1... Ra6",
@@ -1067,12 +1038,12 @@ const CURATED_PUZZLES = [
     "elo": 1300,
     "title": "Taş Düşürme (Trapped Piece)",
     "prompt": "Siyah at kenarda sıkıştı. Beyaz oynar, atı düşürür.",
-    "fen": "4k3/8/8/8/7n/5P2/6P1/4K3 w - - 0 1",
+    "fen": "4k3/8/8/8/7n/5P2/4P1P1/4K3 w - - 0 1",
     "best_uci": "g2g3",
-    "solution_tr": "1. g3 (veya 1. Şf2 — h4 atının kaçacak karesi yok)",
+    "solution_tr": "1. g3",
     "solution_en": "1. g3",
     "explanation": "h4'teki at f3 ve g2 piyonları yüzünden tüm kaçış karelerini kaybetmiştir.",
-    "solution": "1. g3 (veya 1. Şf2 — h4 atının kaçacak karesi yok) (1. g3)",
+    "solution": "1. g3 (1. g3)",
     "turn": "w",
     "line": [
       {
@@ -1088,7 +1059,7 @@ const CURATED_PUZZLES = [
     "elo": 1450,
     "title": "Yunan Hediyesi (Greek Gift) Başlangıcı",
     "prompt": "Beyaz oynar, h7 karesine klasik fil fedasıyla mat atağı başlatır.",
-    "fen": "r1bq1rk1/ppp2ppp/2n1pn2/3p4/2PP4/2NBPN2/PP3PPP/R1BQK2R w KQ - 0 1",
+    "fen": "r1bq1rk1/pppn1ppp/4p3/3p4/3P4/2NBPN2/PP3PPP/R1BQK2R w KQ - 0 1",
     "best_uci": "d3h7",
     "solution_tr": "1. Fxh7+ Şxh7 2. Ag5+",
     "solution_en": "1. Bxh7+ Kxh7 2. Ng5+",
