@@ -1,0 +1,9 @@
+{
+  "appId": "com.dregnoy.satrancbulmaca",
+  "appName": "Satranç Bulmaca",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "ios": {
+    "contentInset": "always"
+  }
+}
